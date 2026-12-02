@@ -1,17 +1,17 @@
 class Solution {
 public:
     int bruteForce(vector<int>& nums){
-        int maxLen = INT_MIN;
         int n = nums.size();
+        int maxSum = INT_MIN;
         for(int i = 0;i<n;i++){
-            int temp = nums[i];
-            for(int j  = i+1;j<n;j++){
-                maxLen = max(maxLen,temp);
+             int temp =nums[i];
+             maxSum = max(maxSum,temp);
+             for(int j = i+1;j<n;j++){
                 temp*=nums[j];
-            }
-            maxLen = max(maxLen,temp);
+                maxSum = max(temp,maxSum);
+             }
         }
-        return maxLen;
+        return maxSum;
     }
     int maxProduct(vector<int>& nums) {
         return bruteForce(nums);
