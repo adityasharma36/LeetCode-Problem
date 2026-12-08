@@ -1,51 +1,40 @@
 class Solution {
 public:
-    // int answer(string s){
-    //     string ans = "";
-    //     char sign = '+';
-    //     int index = 0;
-    //     int final = -1;
-    //     for(int i = 0;i<s.size();i++){
-    //         if(s[i]=='-'){
-    //             sign = s[i];
-    //             index++;
-    //         }else if(s[i]==' '){
-    //             index++;
-    //         }else if(('a'<=s[i] && s[i]<='z') || ('A'<=s[i] && s[i]<='Z')){
-    //             ans = s.substr(index ,i);
-    //             final = i;
-    //             break;
-    //         }
-    //     }
+    int convertor(string s){
+        int start = 0;
+        int end = s.size();
+        int ans = 0;
+        while(start<end){
+            if(s[start] != ' '){
+                break;
+            }
+            start++;
+        }
 
-    //     ans = s.substr(index ,final);
-
-    //     cout<<ans<<endl;
-    //     return 0;
-
-    // }
-
-    int answer(string s){
-        int ans = 0 , index = 0;
         int sign = 1;
-        while(s[index]==' '){
-            index++;
-        }
-        if( index < s.size() &&(s[index]== '-' || s[index]=='+')){
-            sign = s[index]=='-'? -1 : 1;
-            index++;
+        if(start<end &&(s[start] == '-' || s[start] == '+')){
+            sign = s[start] == '-'? -1 : 1;
+            start++;
         }
 
-        while(index< s.size() && isdigit(s[index])){
-
-            if((ans > INT_MAX/10) || (ans == INT_MAX/10  && s[index] > '7') ){
+        while(start<end && isdigit(s[start])){
+            if((ans > INT_MAX/10) || (ans == INT_MAX/10  && s[start] > '7') ){
                 return sign == -1 ? INT_MIN: INT_MAX;
             }
-            ans = ans * 10 + (s[index++]-'0');
+            ans = ans*10 + (s[start]-'0');
+            start++;
         }
         return ans*sign;
+        
     }
     int myAtoi(string s) {
-        return answer(s);
+        //  step 1 :- remove white space 
+        // step 2 :- after removing all white space check whether number is positive or negative
+        // step3 :- if number start with zero just remove all
+        // step 4 :- now convert all number;
+
+
+
+        return convertor(s);
     }
 };
