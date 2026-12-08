@@ -1,32 +1,86 @@
 class Solution {
 public:
-    int expandAroundCenter(string s, int left, int right) {
-        while (left >= 0 && right < s.length() && s[left] == s[right]) {
-            left--;
-            right++;
+    string ans = "";
+    bool isPalindrome(string s,int i,int j){
+        while(i<=j){
+            if(s[i] != s[j]) return false;
+            i++;
+            j--;
         }
-        return right - left - 1;
-    }   
-    string longestPalindrome(string s) {
-        if (s.empty()) {
-            return "";
-        }
+        return true;
+    }
 
-        int start = 0;
-        int end = 0;
 
-        for (int i = 0; i < s.length(); i++) {
-            int odd = expandAroundCenter(s, i, i);
-            int even = expandAroundCenter(s, i, i + 1);
-            int max_len = max(odd, even);
 
-            if (max_len > end - start) {
-                start = i - (max_len - 1) / 2;
-                end = i + max_len / 2;
+
+
+    string bruteForce(string s){
+        int n = s.size();
+        string ans = "";
+        for(int i = 0;i<n;i++){
+            for(int j = i;j<n;j++){
+                if(isPalindrome(s,i,j)){
+                    int len = j-i+1;
+                    if(len>ans.size()){
+                        ans = s.substr(i,len);
+                        cout<<"i is : "<<i<<" j is : "<< j<<" and ans is : "<< ans<<endl;
+                    }
+                }
             }
         }
-
-        return s.substr(start, end - start + 1);        
+        return ans;
     }
- 
+
+
+
+
+    void recursiveWay(string s,int start,int end){
+        if(start>end) return;
+        if(isPalindrome(s,start,end)){
+            int len = end-start+1;
+            if(len>ans.size()){
+                ans = s.substr(start,len);
+            }
+        }
+        recursiveWay(s,start+1,end);
+        recursiveWay(s,start,end-1);
+    }
+
+
+
+
+
+
+
+    string isPali(string s,int i,int j){
+        while(i>=0 && j<s.size() && s[i] == s[j]){
+            i--;
+            j++;
+       }
+       return s.substr(i+1,j-i-1);
+    
+    }
+    string optimiseWay(string s){
+
+        string ans = "";
+        int n = s.size();
+        
+        for(int i = 0;i<n;i++){
+            string odd = isPali(s,i,i);
+            string even = isPali(s,i,i+1);
+
+            if(ans.size()< odd.size()) ans = odd;
+            if(ans.size() < even.size()) ans = even;
+        }
+        return ans;
+    }
+
+
+    string longestPalindrome(string s) {
+        // return bruteForce(s);
+       
+        //  recursiveWay(s,0,s.size()-1);
+
+        return optimiseWay(s);
+    }
 };
