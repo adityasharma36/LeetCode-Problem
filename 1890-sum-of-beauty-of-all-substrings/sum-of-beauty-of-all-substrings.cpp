@@ -1,31 +1,26 @@
 class Solution {
 public:
-    int beauty(vector<int>&temp){
-        int mf = INT_MIN;
-        int lf = INT_MAX;
-        for(int i = 0;i<26;i++){
-            if(temp[i]>0){
-                if(mf<temp[i]){
-                    mf = temp[i];
-                }
-                if(lf>temp[i]){
-                    lf = temp[i];
-                }
-            }
+    int getSum(unordered_map<char,int>&um){
+        int mxv = 0;
+        int miv = 1000;
+        for(auto num: um){
+            mxv = max(mxv,num.second);
+            miv = min(miv,num.second);
         }
-        return mf-lf;
+        return mxv-miv;
     }
     int beautySum(string s) {
-      
-        int sumBeauty = 0;
-        for(int i = 0;i<s.size();i++){
-              vector<int>temp(26,0);
-              for(int j = i;j<s.size();j++){
-                  temp[s[j]-'a']++;
-                  sumBeauty+=beauty(temp);
-              }
-            
+        int ans = 0;
+        int n = s.size();
+        for(int i = 0;i<n;i++){
+            unordered_map<char,int>um;
+            for(int j = i;j<n;j++){
+                um[s[j]]++;
+
+                int cnt = getSum(um);
+                ans+=cnt;
+            }
         }
-        return sumBeauty;
+        return ans;
     }
 };
