@@ -7,6 +7,7 @@ public:
         }
         if( target<0|| i>=candi.size()) return;
         for(int j = i;j<candi.size();j++){
+              if (j > i && candi[j] == candi[j - 1]) continue;
             if(target-candi[j] <=target){
                 temp.push_back(candi[j]);
                 comboSum(candi,target-candi[j],ans,temp,j);
