@@ -1,37 +1,23 @@
 class Solution {
 public:
-    void stringValid(int n,vector<string>&ans,string& temp){
-
-        if(temp.size()==n){
-
+    void stringValid(int n,vector<string>&ans,int i,string temp){
+        if(i == n){
+            if(temp.size()<n) return;
             ans.push_back(temp);
-
             return;
-            
         }
 
-        temp.push_back('1');
-
-        stringValid(n,ans,temp);
-
-        temp.pop_back();
-
-        if(temp.empty() ||  temp.back()!='0'){
-
+        if(temp.empty() || temp[i-1] != '0'){
             temp.push_back('0');
-
-            stringValid(n,ans,temp);
-
+            stringValid(n,ans,i+1,temp);
             temp.pop_back();
-
         }
-
+        temp.push_back('1');
+        stringValid(n,ans,i+1,temp);
     }
     vector<string> validStrings(int n) {
-        vector<string>ans;
-        int i = 0;
-        string temp = "";
-        stringValid(n,ans,temp);
+        vector<string> ans;
+        stringValid(n,ans,0,"");
         return ans;
     }
 };
