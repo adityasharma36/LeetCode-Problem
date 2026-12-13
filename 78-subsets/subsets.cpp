@@ -1,22 +1,23 @@
 class Solution {
 public:
-    void setsSub(vector<int>&nums,vector<vector<int>>&ans,vector<int>&temp,int i){
-
+    void sets(vector<int>&nums,vector<int>&temp,vector<vector<int>>&ans,int i){
         if(i>=nums.size()){
             ans.push_back(temp);
             return;
         }
-
+        // include
         temp.push_back(nums[i]);
-        setsSub(nums,ans,temp,i+1);
+        sets(nums,temp,ans,i+1);
         temp.pop_back();
 
-        setsSub(nums,ans,temp,i+1);
+
+        // exclude
+        sets(nums,temp,ans,i+1);
     }
     vector<vector<int>> subsets(vector<int>& nums) {
-        vector<vector<int>>ans;
         vector<int>temp;
-        setsSub(nums,ans,temp,0);
+        vector<vector<int>>ans;
+        sets(nums,temp,ans,0);
         return ans;
     }
 };
