@@ -1,52 +1,89 @@
 class Solution {
 public:
-    // int numberSubSequence(vector<int>& nums,int target,int index,int minVal,int maxVal,int count,int sum){
-    //     if(index == nums.size() && maxVal + minVal <= target){
-    //         count++;
+    long long MOD = 1000000000 + 7;
+    // bool isPossible(vector<int>&temp,int target){
+    //     int minEle = INT_MAX;
+    //     int maxEle = INT_MIN;
+    //     for(auto i: temp){
+    //         minEle = min(minEle, i);
+    //         maxEle = max(maxEle,i);
     //     }
+    //     return maxEle+minEle <= target ? true: false;
+    // }
+    // int subseq(vector<int>&nums,int target){
+    //     int n = nums.size();
+    //     long long cnt = 0;
+    //     for(int i = 0;i<nums.size();i++){
+    //         vector<int>temp;
+    //         for(int j = i;j<n;j++){
+    //             temp.push_back(nums[j]);
+    //             if( isPossible(temp,target)){
+    //                 cnt++;
+    //             }
+    //         }
 
-     
-
-    //     int includeSubSeque = numberSubSequence(nums,target,index+1,sum+nums[index]);
-
-    //     int excludeSubSeque = numberSubSequence(nums,target,index+1,sum);
-
-    //     int answer = includeSubSeque + excludeSubSeque;
-
-    //     return answer;
-
+    //     }
+    //     return cnt%MOD;
     // }
 
 
-    // two pointer 
-    int modulo = 1e9+7;
-    int numberSubSequence(vector<int>& nums,int target){
 
-        vector<int>ans(nums.size()+1,1);
 
-        for(int i = 1;i<nums.size();i++){
-            ans[i]= (ans[i-1]*2) % modulo;
+
+
+  
+    // void recSeq(vector<int>&nums,int target,vector<int>&temp,int index){
+    //     if(index == nums.size()){
+    //         if(temp.size()==0) return ;
+    //         int minEle = *min_element(temp.begin(),temp.end());
+    //         int maxEle = *max_element(temp.begin(),temp.end());
+
+    //         if(maxEle + minEle<= target){
+    //             ans++;
+    //         }
+    //         return;
+    //     }
+    //     temp.push_back(nums[index]);
+    //     recSeq(nums,target,temp,index+1);
+
+    //     temp.pop_back();
+
+
+    //     recSeq(nums,target,temp,index+1);
+    // }
+
+
+    int optimalSol(vector<int>&nums,int target){
+        int n = nums.size();
+        vector<int>power(n+1,1);
+
+        for(int i = 1;i<n;i++){
+            power[i] = (power[i-1] *2LL) %MOD;
         }
+        long long  ans = 0;
+        sort(nums.begin(),nums.end());
 
-        int start = 0;
-        int end = nums.size()-1;
-        int result = 0;
-        while(start<=end){
-            int diff = end-start;
+        int i = 0;
+        int j =n-1;
 
-            if(nums[end]+ nums[start]<= target){
-
-                result = (result + ans[diff]) % modulo;
-                start++;
+        while(i<=j){
+            if(nums[i] + nums[j] <= target){
+                 ans = (ans +power[j-i] )% MOD;
+                 i++;
             }else{
-                end--;
+                j--;
             }
         }
-        return result;
+        return ans;
     }
     int numSubseq(vector<int>& nums, int target) {
-        sort(nums.begin(),nums.end());
-        return numberSubSequence(nums,target);
+        
+        // return subseq(nums,target);
+        // vector<int>temp;
+        //  recSeq(nums,target,temp,0);
+        //  return ans;
+
+        return optimalSol(nums,target);
 
     }
 };
