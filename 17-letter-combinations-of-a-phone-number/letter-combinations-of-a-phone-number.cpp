@@ -1,31 +1,43 @@
 class Solution {
 public:
-    void letterCombo(string digits,unordered_map<int,string>&um,vector<string>& answer,int index,string& ans){
-        if(index== digits.size()){
-            answer.push_back(ans);
+    void combination(string digits, unordered_map<char,string>& um,
+                     vector<string>& ans, string temp, int i) {
+
+        if(i >= digits.size()) {
+            ans.push_back(temp);
             return;
         }
 
-        int ele = (digits[index]-'0');
-        if(um.find(ele)!= um.end()){
-            string checking = um[ele];
-            for(int i = 0;i<checking.size();i++){
-                ans+=checking[i];
-                letterCombo(digits,um,answer,index+1,ans);
-                ans.pop_back();
+        char ch = digits[i];
+
+        for(auto c : um[ch]) {
+            temp.push_back(c);
+
+            combination(digits, um, ans, temp, i + 1);
+
+            temp.pop_back();
         }
     }
-    }
+
     vector<string> letterCombinations(string digits) {
-        if(digits.size()==0) return {};
-       ;
 
+        if(digits.empty()) return {};
 
-        unordered_map<int,string>um ={{2,"abc"},{3,"def"},{4,"ghi"},{5,"jkl"},{6,"mno"},{7,"pqrs"},{8,"tuv"},{9,"wxyz"}};
+        unordered_map<char,string> um;
 
-        vector<string>answer;
-        string combo = "";
-        letterCombo(digits,um,answer,0,combo);
-        return answer;
+        um['2'] = "abc";
+        um['3'] = "def";
+        um['4'] = "ghi";
+        um['5'] = "jkl";
+        um['6'] = "mno";
+        um['7'] = "pqrs";
+        um['8'] = "tuv";
+        um['9'] = "wxyz";
+
+        vector<string> ans;
+
+        combination(digits, um, ans, "", 0);
+
+        return ans;
     }
 };
