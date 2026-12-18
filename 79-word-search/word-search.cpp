@@ -1,43 +1,30 @@
 class Solution {
 public:
-    bool dfs(vector<vector<char>>& board, string& word,
-             vector<vector<bool>>& visited, int x, int y, int k) {
+    bool dfs(vector<vector<char>>&board,string word,int i,int j,int k,vector<vector<bool>>&isVisited){
+        if(k>=word.size()) return true;
 
-        if (k == word.size()) return true;
+        if(j<0 || i<0 || i>=board.size() || j>=board[0].size() || isVisited[i][j] || board[i][j]  != word[k]) return false;
 
-        // boundary + visited + mismatch check
-        if (x < 0 || y < 0 || x >= board.size() || y >= board[0].size() ||
-            visited[x][y] || board[x][y] != word[k]) {
-            return false;
-        }
+        isVisited[i][j] = true;
 
-        visited[x][y] = true;
+        bool ans = dfs(board,word,i+1,j,k+1,isVisited) || dfs(board,word,i-1,j,k+1,isVisited) || dfs(board,word,i,j+1,k+1,isVisited) || dfs(board,word,i,j-1,k+1,isVisited);
 
-        bool found =
-            dfs(board, word, visited, x + 1, y, k + 1) ||
-            dfs(board, word, visited, x - 1, y, k + 1) ||
-            dfs(board, word, visited, x, y + 1, k + 1) ||
-            dfs(board, word, visited, x, y - 1, k + 1);
+        isVisited[i][j] = false;
 
-        visited[x][y] = false; // backtrack
-
-        return found;
+        return ans;
     }
-
     bool exist(vector<vector<char>>& board, string word) {
-        int m = board.size();
-        int n = board[0].size();
+        int n = board.size();
+        int m = board[0].size();
+        vector<vector<bool>>isVisited(n+1,vector<bool>(m+1,false));
 
-        vector<vector<bool>> visited(m, vector<bool>(n, false));
+        bool ans = false;
 
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (dfs(board, word, visited, i, j, 0)) {
-                    return true;
-                }
+        for(int i = 0;i<n;i++){
+            for(int j = 0;j<m;j++){
+                ans = ans || dfs(board,word,i,j,0,isVisited);
             }
         }
-
-        return false;
+        return ans;
     }
 };
