@@ -10,20 +10,17 @@
  */
 class Solution {
 public:
-    ListNode* reversList(ListNode*&curr,ListNode* &prev){
-        if(curr == NULL){
-            return prev;
-        }
-
-        ListNode * temp = curr->next;
-        curr->next = prev;
-        prev = curr;
-        curr = temp;
-        return reversList(curr,prev);
-    }
     ListNode* reverseList(ListNode* head) {
-        ListNode * prev = NULL;
-        ListNode* curr = head;
-        return reversList(curr,prev);
+        
+        ListNode * curr = head;
+        ListNode * prev = nullptr;
+
+        while(curr){
+            ListNode* nxt = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr =nxt;
+        }
+        return prev;
     }
 };
