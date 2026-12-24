@@ -1,24 +1,38 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
 class Solution {
 public:
+    int nodeLen(ListNode* head){
+        ListNode* curr = head;
+        int cnt = 0;
+        while(curr){
+            cnt++;
+            curr = curr->next;
+        }
+        return cnt;
+    }
     ListNode* deleteMiddle(ListNode* head) {
-        // edge case: only one node
-        if(head == NULL || head->next == NULL) {
-            return NULL;
-        }
-
-        ListNode* slow = head;
+        int len = nodeLen(head);
+        if(len <= 1) return nullptr;
         ListNode* fast = head;
-        ListNode* prev = NULL;
-
+        ListNode* slow = head;
+        ListNode * prev = nullptr;
         while(fast && fast->next){
-            prev = slow;
-            slow = slow->next;
             fast = fast->next->next;
+             prev = slow;
+            slow = slow->next;
         }
-
-        // delete middle node
         prev->next = slow->next;
-
-        return head;
+        slow->next = nullptr;
+        delete slow;
+        return head; 
     }
 };
