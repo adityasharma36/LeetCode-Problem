@@ -1,59 +1,66 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
 class Solution {
 public:
-    ListNode* reverse(ListNode* head){
-        ListNode* prev = NULL;
+    int llLen(ListNode* head){
         ListNode* curr = head;
+        int cnt = 0;
         while(curr){
-            ListNode* temp = curr->next;
+            curr = curr->next;
+            cnt++;
+        }
+        return cnt;
+    }
+    ListNode* reverseLL(ListNode*head,int k){
+        ListNode* curr = head;
+        ListNode * prev = nullptr;
+        while(curr && k--){
+            ListNode* nxt = curr->next;
             curr->next = prev;
             prev = curr;
-            curr = temp;
+            curr = nxt;
         }
         return prev;
     }
+  ListNode* rotateLL(ListNode* head,int k,int llSize){
+    int n = k % llSize;
 
-    ListNode* rightRotate(ListNode* head, int k){
+    if(n == 0) return head;
 
-        if(!head || !head->next || k==0) return head;
+    ListNode* newLL = reverseLL(head,llSize);
 
-        int total = 0;
-        ListNode* temp = head;
-        while(temp){
-            total++;
-            temp = temp->next;
-        }
+    ListNode* curr = newLL;
+    int cnt = 0;
 
-        int nRotation = k % total;
-        if(nRotation == 0) return head;
-
-        // Step 1: reverse full list
-        head = reverse(head);
-
-        // Step 2: move to nRotation-th node
-        temp = head;
-        for(int i = 1; i < nRotation; i++){
-            temp = temp->next;
-        }
-
-        // Step 3: split
-        ListNode* second = temp->next;
-        temp->next = NULL;
-
-        // Step 4: reverse both parts (IMPORTANT FIX)
-        ListNode* first = reverse(head);
-        second = reverse(second);
-
-        // Step 5: join
-        temp = first;
-        while(temp->next){
-            temp = temp->next;
-        }
-        temp->next = second;
-
-        return first; // FIXED
+    while(cnt < n && curr){
+        curr = curr->next;
+        cnt++;
     }
 
+    ListNode* leftLL = reverseLL(newLL,n);
+    ListNode* rightLL = reverseLL(curr,llSize-n);
+
+    ListNode* temp = leftLL;
+
+    while(temp->next){
+        temp = temp->next;
+    }
+
+    temp->next = rightLL;
+
+    return leftLL;
+}
     ListNode* rotateRight(ListNode* head, int k) {
-        return rightRotate(head, k);
+        if(!head) return nullptr;
+        int llSize = llLen(head);
+       return rotateLL(head,k,llSize);
     }
 };
