@@ -10,51 +10,54 @@
  */
 class Solution {
 public:
-    void reverseGroup(queue<int>&qt,int k,int n){
-        
-        if(n>=k){
-            stack<int>st;
-
-            for(int i = 0;i<k;i++){
-                int ele = qt.front();
-                qt.pop();
-                st.push(ele);
-            }
-
-            for(int i = 0;i<k;i++){
-                int ele = st.top();
-                st.pop();
-                qt.push(ele);
-            }
-            reverseGroup(qt,k,n-k);
+    int lengthNode(ListNode* head){
+        ListNode* curr =head;
+        int cnt = 0;
+        while(curr){
+            cnt++;
+            curr = curr->next;
         }
-        else{
-            for(int i = 0;i<n;i++){
-                int ele = qt.front();
-                qt.pop();
-                qt.push(ele);
-            }
+        return cnt;
+    }
+    void prinReverse(ListNode* newHead){
+        ListNode* curr = newHead;
+        while(curr){
+            cout<<curr->val<<" ";
+            curr = curr->next;
         }
+        cout<<endl;
+    }
+    ListNode* reverseLL(ListNode* head,int k){
+        ListNode* curr = head;
+        ListNode * prev = nullptr;
+        ListNode* nxt = nullptr;
+        while(curr && k--){
+            nxt = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = nxt;
+        }
+        prinReverse(prev);
+        return prev;
+    }
+    ListNode* revKGroup(ListNode* head,int k,int llSize){
+        if(k>llSize) return head;
+
+        ListNode* curr = head;
+        int cnt= 0;
+        while(cnt<k && curr){
+            cnt++;
+            curr = curr->next;
+        }
+        ListNode* newHead = reverseLL(head,k);
+       
+        head->next = revKGroup(curr,k,llSize-k);
+
+        return newHead;
+
     }
     ListNode* reverseKGroup(ListNode* head, int k) {
-        if(!head || k==1) return head;
-        queue<int>qt;
-        int n = 0;
-        ListNode* temp = head;
-        while(temp){
-            qt.push(temp->val);
-            n++;
-            temp= temp->next;
-        }
-        if(n<k) return head;
-        reverseGroup(qt,k,n);
-        temp = head;
-        while(temp && !qt.empty()){
-           
-            temp->val = qt.front();
-            qt.pop();
-            temp = temp->next;
-        }
-        return head;
+        int ll = lengthNode(head);
+        return revKGroup(head,k,ll);
     }
 };
