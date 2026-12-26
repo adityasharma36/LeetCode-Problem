@@ -11,16 +11,19 @@
 class Solution {
 public:
     ListNode* deleteDuplicates(ListNode* head) {
-        if(!head) return nullptr;
-        ListNode* temp = head;
+        ListNode dummy(-101);
+        ListNode* tail = head;
+        ListNode* curr = &dummy;
 
-        while(temp && temp->next){
-            if(temp->val == temp->next->val){
-                temp->next = temp->next->next;
-            }else{
-                temp = temp->next;
+        while(tail){
+            if(tail->val != curr->val){
+                curr->next = tail;
+                curr = curr->next;
             }
+            tail = tail->next;
         }
-        return head;
+        curr->next = nullptr;
+
+        return dummy.next;
     }
 };
