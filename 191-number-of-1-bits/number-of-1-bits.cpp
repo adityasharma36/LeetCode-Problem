@@ -1,15 +1,11 @@
 class Solution {
 public:
-    int weightHamming(int n){
+    int hammingWeight(int n) {
         int cnt = 0;
-        while(n){
+        while(n>0){
             cnt++;
-            n = n & (n-1);
+            n = (n & (n-1));
         }
         return cnt;
-    }
-
-    int hammingWeight(int n) {
-        return weightHamming(n);
     }
 };
